@@ -1,9 +1,163 @@
+/*
+ * GiziTumbuh design tokens (Tailwind CSS v4)
+ * Salin ke resources/css/app.css. Sumber: docs/DESIGN.md
+ * Lapisan: primitive (@theme) -> semantic (@theme inline) -> component (@layer components)
+ * Jangan menulis hex di Blade. Selalu pakai utility dari token ini.
+ */
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
 
+/* ---------- 1. Primitive ---------- */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-forest-50: #EEF7F0;
+  --color-forest-100: #D5EBDA;
+  --color-forest-200: #ABD6B5;
+  --color-forest-300: #7DBD8C;
+  --color-forest-400: #4E9F63;
+  --color-forest-500: #2E8445;
+  --color-forest-600: #1F6C36;
+  --color-forest-700: #0F582B; /* logo */
+  --color-forest-800: #0C4522;
+  --color-forest-900: #08311A;
+
+  --color-leaf-50: #F3F9EA;
+  --color-leaf-100: #E2F1CC;
+  --color-leaf-300: #A3D164;
+  --color-leaf-500: #549C16; /* logo, bukan untuk teks kecil */
+  --color-leaf-600: #437D12;
+
+  --color-sun-50: #FFF6EC;
+  --color-sun-100: #FFE8CC;
+  --color-sun-400: #FD9A33;
+  --color-sun-500: #FD8928; /* logo, dekoratif saja */
+  --color-sun-700: #B3550B;
+
+  --color-ink-0: #FFFFFF;
+  --color-ink-25: #FAFBF8;
+  --color-ink-50: #F3F5F0;
+  --color-ink-100: #E6EAE2;
+  --color-ink-200: #D3D9CE;
+  --color-ink-400: #8A9583;
+  --color-ink-500: #66715F;
+  --color-ink-600: #4D5747;
+  --color-ink-800: #262C23;
+  --color-ink-900: #171B15;
+
+  /* Status: hanya untuk hasil skrining */
+  --color-status-normal-fg: #1F6C36;
+  --color-status-normal-bg: #EEF7F0;
+  --color-status-normal-border: #ABD6B5;
+  --color-status-attention-fg: #8A5A00;
+  --color-status-attention-bg: #FFF7E0;
+  --color-status-attention-border: #F2C94C;
+  --color-status-referral-fg: #B42318;
+  --color-status-referral-bg: #FEF3F2;
+  --color-status-referral-border: #FDA29B;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-card: 0 1px 2px rgb(23 27 21 / 0.06), 0 1px 1px rgb(23 27 21 / 0.04);
+
+  --text-display: 2.5rem;
+  --text-display--line-height: 3rem;
+  --text-stat: 2.25rem;
+  --text-stat--line-height: 2.5rem;
+}
+
+/* ---------- 2. Semantic ---------- */
+@theme inline {
+  --color-background: var(--color-ink-25);
+  --color-surface: var(--color-ink-0);
+  --color-surface-muted: var(--color-ink-50);
+  --color-foreground: var(--color-ink-900);
+  --color-muted-foreground: var(--color-ink-500);
+  --color-border: var(--color-ink-100);
+  --color-input-border: var(--color-ink-200);
+  --color-primary: var(--color-forest-700);
+  --color-primary-hover: var(--color-forest-600);
+  --color-primary-active: var(--color-forest-800);
+  --color-primary-foreground: var(--color-ink-0);
+  --color-primary-soft: var(--color-forest-50);
+  --color-accent: var(--color-sun-500);
+  --color-ring: var(--color-forest-500);
+  --color-destructive: var(--color-status-referral-fg);
+}
+
+/* ---------- 3. Base ---------- */
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-background font-sans text-base leading-relaxed text-foreground antialiased;
+  }
+  h1, h2, h3 { @apply font-bold tracking-tight text-foreground; }
+  a { @apply text-primary underline-offset-4 hover:underline; }
+  :focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---------- 4. Component ---------- */
+@layer components {
+  .btn {
+    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-md px-5 text-sm font-semibold no-underline transition-colors duration-150 disabled:cursor-not-allowed;
+  }
+  .btn-lg { @apply h-13 px-6 text-base; }
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary-hover hover:no-underline active:bg-primary-active disabled:bg-ink-100 disabled:text-ink-400;
+  }
+  .btn-secondary {
+    @apply border border-input-border bg-surface text-foreground hover:bg-surface-muted hover:no-underline active:bg-ink-100 disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply bg-destructive text-white hover:brightness-90 hover:no-underline disabled:opacity-50;
+  }
+
+  .card { @apply rounded-lg border border-border bg-surface p-5 shadow-card sm:p-6; }
+
+  .field-label { @apply mb-1.5 block text-sm font-medium text-foreground; }
+  .field-input {
+    @apply block h-12 w-full rounded-md border border-input-border bg-surface px-3.5 text-base text-foreground placeholder:text-ink-400 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30;
+  }
+  .field-input[aria-invalid='true'] { @apply border-status-referral-fg; }
+  .field-error { @apply mt-1.5 flex items-center gap-1.5 text-sm text-status-referral-fg; }
+
+  .badge { @apply inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-sm font-semibold; }
+  .badge-normal { @apply border-status-normal-border bg-status-normal-bg text-status-normal-fg; }
+  .badge-attention { @apply border-status-attention-border bg-status-attention-bg text-status-attention-fg; }
+  .badge-referral { @apply border-status-referral-border bg-status-referral-bg text-status-referral-fg; }
+}
+
+/* ---------- 5. Tambahan proyek ---------- */
+@layer base {
+  [x-cloak] { display: none !important; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8; }
+  .nav-link { @apply rounded-md px-3 py-2 text-sm font-medium text-ink-600 no-underline hover:bg-surface-muted hover:text-foreground hover:no-underline; }
+  .nav-link-active { @apply text-primary; }
+  .alert { @apply flex items-start gap-3 rounded-md border px-4 py-3 text-sm; }
+  .prose-article { @apply max-w-prose text-base leading-relaxed text-foreground; }
+  .prose-article h2 { @apply mt-8 mb-3 text-xl font-semibold; }
+  .prose-article h3 { @apply mt-6 mb-2 text-lg font-semibold; }
+  .prose-article p { @apply my-4; }
+  .prose-article ul { @apply my-4 list-disc space-y-1.5 pl-6; }
+  .prose-article ol { @apply my-4 list-decimal space-y-1.5 pl-6; }
+  .prose-article blockquote { @apply my-6 rounded-md border border-status-attention-border bg-status-attention-bg px-4 py-3 text-status-attention-fg; }
+  .prose-article blockquote p { @apply my-1; }
+  .prose-article strong { @apply font-semibold; }
+  .prose-article table { @apply my-4 w-full text-sm; }
+  .prose-article th, .prose-article td { @apply border-b border-border px-2 py-2 text-left; }
 }
