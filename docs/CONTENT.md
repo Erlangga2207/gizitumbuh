@@ -42,7 +42,7 @@ Catatan untuk A3, A7, dan A9: tautan resmi Permenkes (peraturan.go.id) dan halam
 | wflh | `obese` | A8, A9 |
 
 **Aturan pemilihan di halaman hasil (maksimal 3 artikel):**
-1. Urutkan indeks dari tingkat terberat (`referral` > `attention` > `normal`).
+1. Urutkan indeks dari tingkat terberat (`referral` > `attention` > `normal`). Jika tingkatnya sama, urutannya `lhfa` → `wflh` → `wfa` (stunting menjadi fokus utama, sehingga skenario demo menampilkan artikel stunting dan protein hewani).
 2. Ambil artikel dari pemetaan sesuai urutan, lewati artikel yang sudah terpilih (tanpa duplikat), dan berhenti di 3.
 3. Jika anak berumur < 6 bulan, sisipkan A4 di posisi pertama. Jika umurnya 6–23 bulan dan belum ada A5, tambahkan A5 sebagai pengganti artikel terakhir.
 4. A2 (cara mengukur) selalu tampil sebagai link kecil di bawah hasil, tidak dihitung dalam 3 artikel.
