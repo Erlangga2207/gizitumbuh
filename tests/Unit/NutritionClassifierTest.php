@@ -81,4 +81,14 @@ class NutritionClassifierTest extends TestCase
         }
         $this->assertSame(count(C::cases()), $total);
     }
+
+    public function test_segments_cover_scale_without_gaps(): void
+    {
+        $segments = $this->classifier->segments(DisplayIndicator::Wflh);
+
+        $this->assertSame(-4.0, $segments[0]['from']);
+        $this->assertSame(4.0, end($segments)['to']);
+        $this->assertCount(6, $segments);
+        $this->assertSame(Severity::Referral, $segments[0]['severity']);
+    }
 }

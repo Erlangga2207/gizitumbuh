@@ -18,6 +18,15 @@ enum DisplayIndicator: string
         };
     }
 
+    public function shortLabel(): string
+    {
+        return match ($this) {
+            self::Wfa => 'BB/U',
+            self::Lhfa => 'PB-TB/U',
+            self::Wflh => 'BB/PB-TB',
+        };
+    }
+
     public function longLabel(): string
     {
         return match ($this) {
