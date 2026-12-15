@@ -21,4 +21,15 @@ final readonly class IndexResult
     {
         return $this->category?->severity();
     }
+
+    /** Format Indonesia, misalnya "−2,32" atau "+1,05". */
+    public function formattedZ(): ?string
+    {
+        return $this->z === null ? null : self::format($this->z);
+    }
+
+    public static function format(float $z): string
+    {
+        return ($z > 0 ? '+' : '').str_replace('-', '−', number_format($z, 2, ',', '.'));
+    }
 }

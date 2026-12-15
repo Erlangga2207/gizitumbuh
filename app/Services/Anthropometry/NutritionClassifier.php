@@ -6,6 +6,7 @@ namespace App\Services\Anthropometry;
 
 use App\Enums\DisplayIndicator;
 use App\Enums\NutritionCategory;
+use App\Enums\Severity;
 
 /**
  * z-score -> kategori Permenkes 2/2020. Ambang diterima dari config/anthropometry.php
@@ -26,5 +27,25 @@ final class NutritionClassifier
         }
 
         throw new \LogicException("Konfigurasi kategori {$indicator->value} tidak lengkap.");
+    }
+
+    /**
+     * Zona berwarna untuk skala hasil, dipotong ke rentang [$min, $max].
+     *
+     * @return list<array{from: float, to: float, severity: Severity}>
+     */
+    public function segments(DisplayIndicator $indicator, float $min = -4, float $max = 4): array
+    {
+        $segments = [];
+        $from = $min;
+        foreach ($this->bands[$indicator->value] as $band) {
+            $to = $band['max'] === null ? $max : max($min, min($max, (float) $band['max']));
+            if ($to > $from) {
+                $segments[] = ['from' => $from, 'to' => $to, 'severity' => NutritionCategory::from($band['category'])->severity()];
+                $from = $to;
+            }
+        }
+
+        return $segments;
     }
 }

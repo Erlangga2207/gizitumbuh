@@ -15,6 +15,9 @@ use Illuminate\Support\Facades\Cache;
  */
 class GrowthReferenceRepository
 {
+    /** @var array<string, array> cache dalam satu request */
+    private array $memo = [];
+
     public function __construct(private readonly ZScoreCalculator $calculator) {}
 
     /** @return array{l: float, m: float, s: float}|null */
@@ -55,6 +58,10 @@ class GrowthReferenceRepository
         $lines = array_filter($this->rows($indicator, $sex), fn (array $row) => in_array($row['measure'], $measures, true));
         $byX = [];
         foreach ($lines as $row) {
+            // Bulan ke-24 lhfa punya baris length dan height; grafik memakai height (umur >= 24).
+            if (isset($byX[(string) $row['x']]) && $row['measure'] !== 'height') {
+                continue;
+            }
             $byX[(string) $row['x']] = [
                 'x' => $row['x'],
                 'sd3neg' => $row['sd3neg'],
@@ -72,7 +79,7 @@ class GrowthReferenceRepository
     /** @return array<string, array<string, mixed>> kunci "measure:x" */
     private function rows(Indicator $indicator, Sex $sex): array
     {
-        return Cache::rememberForever(self::cacheKey($indicator, $sex), function () use ($indicator, $sex) {
+        return $this->memo[self::cacheKey($indicator, $sex)] ??= Cache::rememberForever(self::cacheKey($indicator, $sex), function () use ($indicator, $sex) {
             $rows = [];
             GrowthReference::query()
                 ->where('indicator', $indicator)

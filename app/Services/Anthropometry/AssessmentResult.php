@@ -23,10 +23,13 @@ final readonly class AssessmentResult
         public Severity $overallSeverity,
     ) {}
 
-    /** Indeks diurutkan dari tingkat terberat. Yang tidak bisa dihitung ditaruh terakhir. */
+    /**
+     * Indeks diurutkan dari tingkat terberat. Jika tingkatnya sama, urutannya PB/U, BB/PB, lalu BB/U
+     * (docs/CONTENT.md). Indeks yang tidak bisa dihitung ditaruh terakhir.
+     */
     public function indicesBySeverity(): array
     {
-        $indices = [$this->wfa, $this->lhfa, $this->wflh];
+        $indices = [$this->lhfa, $this->wflh, $this->wfa];
         usort($indices, fn (IndexResult $a, IndexResult $b) => ($b->severity()?->rank() ?? -1) <=> ($a->severity()?->rank() ?? -1));
 
         return $indices;
