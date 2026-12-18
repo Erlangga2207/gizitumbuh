@@ -19,7 +19,7 @@
 <body class="flex min-h-screen flex-col">
     <a href="#konten" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2">Lewati ke konten</a>
 
-    <header class="border-b border-border bg-surface" x-data="{ open: false }" @keydown.escape.window="open = false">
+    <header class="border-b border-border bg-background" x-data="{ open: false }" @keydown.escape.window="open = false">
         <div class="container-page flex h-16 items-center justify-between gap-4">
             <a href="{{ route('home') }}" class="flex shrink-0 items-center">
                 <img src="{{ asset('images/logo-full.png') }}" alt="GiziTumbuh" class="h-9 w-auto" width="82" height="36">

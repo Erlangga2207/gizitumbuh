@@ -72,21 +72,36 @@
 }
 
 /* ---------- 2. Semantic ---------- */
+/* Palet percobaan "hangat" (branch trial/palet-hangat). Palet lama: branch backup/ui-lama. */
+@theme {
+  --color-warm-forest: #1D6739;
+  --color-warm-fresh: #358950;
+  --color-warm-soft-green: #D2E8C1;
+  --color-warm-yellow: #F9D978;
+  --color-warm-orange: #F5B44A;
+  --color-warm-peach: #FDDCBD;
+  --color-warm-cream: #FFF9EB;
+  --color-warm-olive: #303B2D;
+  --color-warm-border: #F3E6C5;
+}
+
 @theme inline {
-  --color-background: var(--color-ink-25);
+  --color-background: var(--color-warm-cream);
   --color-surface: var(--color-ink-0);
-  --color-surface-muted: var(--color-ink-50);
-  --color-foreground: var(--color-ink-900);
+  --color-surface-muted: var(--color-warm-border);
+  --color-foreground: var(--color-warm-olive);
+  --color-heading: var(--color-warm-forest);
   --color-muted-foreground: var(--color-ink-500);
-  --color-border: var(--color-ink-100);
+  --color-border: var(--color-warm-border);
   --color-input-border: var(--color-ink-200);
-  --color-primary: var(--color-forest-700);
-  --color-primary-hover: var(--color-forest-600);
+  --color-primary: var(--color-warm-fresh);
+  --color-primary-hover: var(--color-warm-forest);
   --color-primary-active: var(--color-forest-800);
   --color-primary-foreground: var(--color-ink-0);
-  --color-primary-soft: var(--color-forest-50);
-  --color-accent: var(--color-sun-500);
-  --color-ring: var(--color-forest-500);
+  --color-primary-soft: var(--color-warm-soft-green);
+  --color-secondary: var(--color-warm-orange);
+  --color-accent: var(--color-warm-orange);
+  --color-ring: var(--color-warm-fresh);
   --color-destructive: var(--color-status-referral-fg);
 }
 
@@ -96,7 +111,7 @@
   body {
     @apply bg-background font-sans text-base leading-relaxed text-foreground antialiased;
   }
-  h1, h2, h3 { @apply font-bold tracking-tight text-foreground; }
+  h1, h2, h3 { @apply font-bold tracking-tight text-heading; }
   a { @apply text-primary underline-offset-4 hover:underline; }
   :focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background; }
 
@@ -118,7 +133,7 @@
     @apply bg-primary text-primary-foreground hover:bg-primary-hover hover:no-underline active:bg-primary-active disabled:bg-ink-100 disabled:text-ink-400;
   }
   .btn-secondary {
-    @apply border border-input-border bg-surface text-foreground hover:bg-surface-muted hover:no-underline active:bg-ink-100 disabled:opacity-50;
+    @apply border border-secondary bg-secondary text-foreground hover:brightness-95 hover:no-underline active:brightness-90 disabled:opacity-50;
   }
   .btn-danger {
     @apply bg-destructive text-white hover:brightness-90 hover:no-underline disabled:opacity-50;
