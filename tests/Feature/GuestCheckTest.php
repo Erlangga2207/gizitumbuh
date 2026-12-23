@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Measurement;
+use Carbon\CarbonImmutable;
 use Database\Seeders\ArticleSeeder;
 use Database\Seeders\GrowthReferenceSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -108,5 +109,16 @@ class GuestCheckTest extends TestCase
             $this->post('/cek', $this->payload())->assertOk();
         }
         $this->post('/cek', $this->payload())->assertStatus(429);
+    }
+
+    /** Jam 05.30 WIB masih tanggal kemarin di UTC. Tanggal hari ini harus tetap diterima. */
+    public function test_today_follows_indonesian_time_in_early_morning(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-26 05:30', 'Asia/Jakarta'));
+
+        $this->get('/cek')->assertOk()->assertSee('2026-12-26');
+        $this->post('/cek', $this->payload(['measured_at' => '2026-12-26']))
+            ->assertOk()
+            ->assertSessionHasNoErrors();
     }
 }
