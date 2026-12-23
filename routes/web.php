@@ -9,6 +9,7 @@ use App\Http\Controllers\ChildController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MeasurementController;
+use App\Http\Controllers\SeoController;
 use Illuminate\Support\Facades\Route;
 
 // Publik
@@ -18,6 +19,8 @@ Route::post('/cek', [CheckController::class, 'store'])->middleware('throttle:che
 Route::get('/edukasi', [ArticleController::class, 'index'])->name('articles.index');
 Route::get('/edukasi/{article:slug}', [ArticleController::class, 'show'])->name('articles.show');
 Route::view('/tentang', 'about')->name('about');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 
 // Autentikasi
 Route::middleware('guest')->group(function () {

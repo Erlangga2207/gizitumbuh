@@ -1,4 +1,33 @@
-<x-layouts.app :title="$article->title" :description="$article->excerpt">
+@php
+    $organization = ['@type' => 'Organization', 'name' => 'GiziTumbuh', 'url' => route('home')];
+    $schema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'Article',
+                'headline' => $article->title,
+                'description' => $article->excerpt,
+                'image' => asset('images/og-image.jpg'),
+                'datePublished' => $article->published_at?->toAtomString(),
+                'dateModified' => $article->updated_at->toAtomString(),
+                'inLanguage' => 'id',
+                'mainEntityOfPage' => route('articles.show', $article),
+                'author' => $organization,
+                'publisher' => $organization,
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Edukasi gizi', 'item' => route('articles.index')],
+                    ['@type' => 'ListItem', 'position' => 3, 'name' => $article->title],
+                ],
+            ],
+        ],
+    ];
+@endphp
+<x-layouts.app :title="$article->title" :description="$article->excerpt" og-type="article">
+    <x-slot:head><script type="application/ld+json">@json($schema)</script></x-slot:head>
     <article class="container-page py-8 sm:py-12">
         <a href="{{ route('articles.index') }}" class="inline-flex items-center gap-1 text-sm font-medium"><x-icon name="arrow-left" size="16" /> Semua artikel</a>
         <div class="mt-4 max-w-prose">
