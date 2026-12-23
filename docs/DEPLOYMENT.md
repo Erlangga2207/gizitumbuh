@@ -127,7 +127,9 @@ Buka `https://DOMAIN`. Jika beranda tampil lengkap dengan gaya dan logo, lanjut 
 Pakai [cara resmi Hostinger](https://www.hostinger.com/support/6152127-how-to-deploy-laravel-at-hostinger/): proyek ditaruh di `public_html`, lalu semua permintaan diarahkan ke `public/`.
 
 ```bash
-cd ~/domains/DOMAIN
+cd ~/domains/DOMAIN/app
+php artisan optimize:clear     # cache lama berisi path folder "app", wajib dibuang sebelum dipindah
+cd ..
 rm public_html
 mv app public_html
 cd public_html
@@ -136,13 +138,15 @@ cat > .htaccess <<'EOF'
   RewriteEngine On
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [L,R=301]
   RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
 EOF
 php artisan optimize
 ```
 
-`rm public_html` di sini hanya menghapus symlink, bukan isi folder. Jika muncul pesan "Is a directory", **berhenti**, karena berarti itu bukan symlink. Setelah ini, folder proyek di semua perintah berubah dari `app` menjadi `public_html`.
+`rm public_html` di sini hanya menghapus symlink, bukan isi folder. Jika muncul pesan "Is a directory", **berhenti**, karena berarti itu bukan symlink. Setelah ini, folder proyek di semua perintah berubah dari `app` menjadi `public_html`. Jika web masih error tepat setelah dipindah, tunggu beberapa menit karena PHP masih menyimpan path lama.
 
 </details>
 

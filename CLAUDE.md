@@ -18,7 +18,7 @@ Jika permintaan pengguna bertentangan dengan dokumen ini, **tanyakan dulu**. Jik
 
 ## Stack
 
-- Laravel 13, PHP ≥ 8.3, MySQL 8 (SQLite in-memory untuk test)
+- Laravel 13, PHP ≥ 8.4.1 (syarat `composer.lock`), MySQL 8 (SQLite in-memory untuk test)
 - Blade + Tailwind CSS v4 (`@tailwindcss/vite`) + Alpine.js. **Tanpa** Livewire, Inertia, React, atau Vue.
 - Chart.js untuk grafik pertumbuhan
 - Test memakai runner bawaan proyek (Pest atau PHPUnit, ikuti yang sudah terpasang)
