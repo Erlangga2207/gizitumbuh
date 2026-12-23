@@ -10,7 +10,7 @@ Dibuat untuk IT Competition 2026, cabang Web Development (subtema Kesehatan).
 
 ![Beranda GiziTumbuh](docs/screenshots/beranda.jpg)
 
-- **Link live:** _(isi setelah deploy, contoh: https://gizitumbuh.example)_
+- **Link live:** https://gizitumbuh.site
 - **Repo:** https://github.com/Erlangga2207/gizitumbuh
 
 ## Fitur
