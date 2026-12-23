@@ -271,8 +271,9 @@ Ikon daun dari logo + satu kalimat + satu tombol. Contoh: "Belum ada data anak. 
 
 | File | Pemakaian |
 | --- | --- |
-| `assets/logo-full.png` (1184×518, transparan) | header, footer, halaman login |
-| `assets/logo-icon.png` (477×477, transparan) | ikon kecil, empty state, OG image |
+| `assets/logo-full.png` (329×144, transparan) | header, footer, halaman login |
+| `assets/logo-icon.png` (192×192, transparan) | ikon kecil, empty state |
+| `public/images/og-image.jpg` (1200×630) | gambar pratinjau saat link dibagikan |
 | `assets/favicon-32.png`, `favicon-180.png` (apple-touch), `favicon-512.png` | favicon |
 | `assets/logo-original.png` | arsip, jangan dipakai langsung karena masih ada ruang kosong |
 

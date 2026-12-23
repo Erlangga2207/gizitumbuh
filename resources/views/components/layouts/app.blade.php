@@ -1,15 +1,34 @@
-@props(['title' => null, 'description' => 'Cek status gizi balita 0–60 bulan sesuai standar Permenkes No. 2 Tahun 2020 dan dapatkan edukasi gizi yang sesuai kondisi anak.'])
+@props(['title' => null, 'ogType' => 'website', 'description' => 'Cek status gizi balita 0–60 bulan sesuai standar Permenkes No. 2 Tahun 2020 dan dapatkan edukasi gizi yang sesuai kondisi anak.'])
+@php
+    $fullTitle = $title ? $title.' · GiziTumbuh' : 'Cek Status Gizi Balita Online · GiziTumbuh';
+    // Hanya halaman publik yang boleh diindeks. Hasil cek, akun, data anak, dan admin tidak.
+    $indexable = request()->routeIs('home', 'check.create', 'articles.index', 'articles.show', 'about');
+@endphp
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ? $title.' · GiziTumbuh' : 'GiziTumbuh · Nutrisi Hari Ini, Masa Depan Lebih Baik' }}</title>
+    <title>{{ $fullTitle }}</title>
     <meta name="description" content="{{ $description }}">
-    <meta property="og:title" content="{{ $title ?? 'GiziTumbuh' }}">
+    @if ($indexable)
+        <link rel="canonical" href="{{ url()->current() }}">
+        <meta property="og:url" content="{{ url()->current() }}">
+    @else
+        <meta name="robots" content="noindex">
+    @endif
+    <meta property="og:site_name" content="GiziTumbuh">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:type" content="{{ $ogType }}">
+    <meta property="og:title" content="{{ $fullTitle }}">
     <meta property="og:description" content="{{ $description }}">
-    <meta property="og:image" content="{{ asset('images/logo-icon.png') }}">
+    <meta property="og:image" content="{{ asset('images/og-image.jpg') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo GiziTumbuh">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" sizes="48x48" href="{{ asset('favicon.ico') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('favicon-180.png') }}">
     @fonts
@@ -19,7 +38,7 @@
 <body class="flex min-h-screen flex-col">
     <a href="#konten" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2">Lewati ke konten</a>
 
-    <header class="border-b border-border bg-surface" x-data="{ open: false }" @keydown.escape.window="open = false">
+    <header class="border-b border-border bg-background" x-data="{ open: false }" @keydown.escape.window="open = false">
         <div class="container-page flex h-16 items-center justify-between gap-4">
             <a href="{{ route('home') }}" class="flex shrink-0 items-center">
                 <img src="{{ asset('images/logo-full.png') }}" alt="GiziTumbuh" class="h-9 w-auto" width="82" height="36">

@@ -31,7 +31,7 @@ Dibuat untuk IT Competition 2026, cabang Web Development (subtema Kesehatan).
 
 | Teknologi | Alasan |
 | --- | --- |
-| **Laravel 13** (PHP ≥ 8.3) | Validasi (Form Request), Policy/Gate, rate limiter, dan CSRF sudah bawaan, jadi aspek keamanan bisa dijelaskan baris per baris. |
+| **Laravel 13** (PHP ≥ 8.4) | Validasi (Form Request), Policy/Gate, rate limiter, dan CSRF sudah bawaan, jadi aspek keamanan bisa dijelaskan baris per baris. |
 | **MySQL 8** | Tersedia di Hostinger. Constraint `UNIQUE` dan foreign key menjaga data tetap konsisten. Test memakai SQLite in-memory agar cepat. |
 | **Blade + Tailwind CSS v4 + Alpine.js** | Render di server (cepat di HP dan sinyal lemah), tanpa SPA. Tailwind v4 memakai token desain dari `design/app.css`. Alpine untuk interaksi kecil (menu, tab, posisi ukur otomatis). |
 | **Chart.js** | Grafik garis yang ringan. Dimuat terpisah (dynamic import) hanya di halaman detail anak. |
@@ -42,7 +42,7 @@ Font Plus Jakarta Sans di-bundle lewat plugin font Laravel Vite (self-hosted, ta
 
 ## Instalasi lokal
 
-Prasyarat: PHP ≥ 8.3 (ekstensi `pdo_mysql`, `mbstring`, `intl`, `fileinfo`), Composer, Node.js ≥ 20, MySQL 8.
+Prasyarat: PHP ≥ 8.4 (ekstensi `pdo_mysql`, `mbstring`, `intl`, `fileinfo`), Composer, Node.js ≥ 20, MySQL 8.
 
 ```bash
 git clone https://github.com/Erlangga2207/gizitumbuh.git
@@ -161,7 +161,7 @@ Test penting:
 
 ## Deploy
 
-Lihat [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). Update berikutnya cukup `./deploy.sh` di server, lalu unggah `public/build` dari laptop.
+Lihat [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). Update berikutnya: unggah `public/build` dari laptop, lalu jalankan `bash deploy.sh` di server.
 
 ## Tim
 

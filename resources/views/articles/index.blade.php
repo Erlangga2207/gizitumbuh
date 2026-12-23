@@ -1,4 +1,4 @@
-<x-layouts.app title="Edukasi gizi" description="Artikel edukasi gizi balita dari sumber resmi WHO dan Kemenkes, ditulis dalam bahasa yang mudah dipahami.">
+<x-layouts.app title="Edukasi gizi balita, stunting, dan MPASI" description="Artikel edukasi gizi balita dari sumber resmi WHO dan Kemenkes, ditulis dalam bahasa yang mudah dipahami.">
     <div class="container-page py-8 sm:py-12">
         <h1 class="text-[1.625rem] leading-[2.125rem] sm:text-3xl">Edukasi gizi</h1>
         <p class="mt-2 max-w-2xl text-muted-foreground">Bacaan singkat dari sumber resmi untuk membantu Anda memahami dan mendukung tumbuh kembang si kecil.</p>

@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -35,6 +36,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Canonical, sitemap, dan aset selalu https di production, walau server di belakang proxy/CDN.
+        URL::forceHttps($this->app->isProduction());
+
         Gate::define('admin', fn (User $user) => $user->isAdmin());
 
         // Cek tamu: 30 kali per menit per IP.

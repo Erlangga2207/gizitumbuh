@@ -1,4 +1,4 @@
-<x-layouts.app title="Cek status gizi">
+<x-layouts.app title="Cek status gizi anak 0–60 bulan" description="Hitung status gizi anak dari berat, panjang atau tinggi badan, dan umur menurut Permenkes No. 2 Tahun 2020. Gratis, tanpa akun, dan hasil tidak disimpan.">
     <div class="container-page py-8 sm:py-12">
         <h1 class="text-[1.625rem] leading-[2.125rem] sm:text-3xl">Cek status gizi anak</h1>
         <p class="mt-2 max-w-2xl text-muted-foreground">Untuk anak usia 0–60 bulan. Hasil cek tanpa akun tidak disimpan.</p>

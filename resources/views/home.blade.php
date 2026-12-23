@@ -9,8 +9,16 @@
         wflh: new \App\Services\Anthropometry\IndexResult(\App\Enums\DisplayIndicator::Wflh, -1.63, \App\Enums\NutritionCategory::NormalNutrition),
         overallSeverity: \App\Enums\Severity::Attention,
     );
+    $schema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'WebSite',
+        'name' => 'GiziTumbuh',
+        'url' => route('home'),
+        'inLanguage' => 'id',
+    ];
 @endphp
 <x-layouts.app>
+    <x-slot:head><script type="application/ld+json">@json($schema)</script></x-slot:head>
     <section class="relative overflow-hidden border-b border-border bg-surface">
         <svg class="pointer-events-none absolute -right-24 -top-24 hidden size-96 text-leaf-300 opacity-30 lg:block" viewBox="0 0 200 200" fill="none" aria-hidden="true">
             <path d="M40 160c0-66 54-120 120-120 0 66-54 120-120 120Z" stroke="currentColor" stroke-width="2" />
