@@ -1,6 +1,6 @@
 <x-layouts.admin title="Artikel">
     <a href="{{ route('admin.articles.create') }}" class="btn btn-primary"><x-icon name="plus" size="18" /> Tulis artikel</a>
-    <div class="card mt-6 overflow-x-auto p-0">
+    <div class="card relative mt-6 overflow-x-auto p-0">
         <table class="w-full text-sm">
             <thead>
                 <tr class="border-b border-border text-left text-muted-foreground">

@@ -97,7 +97,7 @@
                 <h2 id="judul-riwayat" class="text-xl font-semibold">Riwayat pengukuran</h2>
 
                 {{-- Desktop: tabel --}}
-                <div class="card mt-4 hidden overflow-x-auto p-0 md:block">
+                <div class="card relative mt-4 hidden overflow-x-auto p-0 md:block">
                     <table class="w-full text-sm">
                         <thead>
                             <tr class="border-b border-border text-left text-muted-foreground">
