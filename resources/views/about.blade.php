@@ -48,7 +48,7 @@
         <h2 class="mt-10 text-xl font-semibold">Kategori status gizi (Permenkes No. 2 Tahun 2020)</h2>
         <div class="mt-4 grid gap-4 lg:grid-cols-3">
             @foreach (\App\Enums\DisplayIndicator::cases() as $indicator)
-                <div class="card overflow-x-auto">
+                <div class="card relative overflow-x-auto">
                     <h3 class="text-base font-semibold">{{ $indicator->label() }}</h3>
                     <table class="mt-3 w-full text-sm">
                         <thead><tr class="border-b border-border text-left text-muted-foreground"><th class="py-2 font-medium">Kategori</th><th class="py-2 font-medium">z-score</th></tr></thead>
